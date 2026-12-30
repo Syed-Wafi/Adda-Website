@@ -1,0 +1,113 @@
+/* 1. Colours used on every page */
+:root {
+  --green: #4caf4f;
+  --dark-green: #103e13;
+  --link-green: #2e7d31;
+  --red: #e53835;
+  --ink: #263238;
+  --soft: #f5f7fa;
+}
+
+/* 2. Basic text and spacing */
+html { scroll-behavior: smooth; }
+body { font-family: Inter, sans-serif; color: #5f6668; }
+h1, h2, h3 { color: var(--ink); font-weight: 700; }
+h1 { font-size: clamp(34px, 5.5vw, 64px); }
+section, header { scroll-margin-top: 72px; }
+section { padding: 80px 0; }
+.soft { background: var(--soft); }
+.tag { display: inline-block; margin-bottom: 12px; padding-left: 10px; border-left: 4px solid var(--red); color: var(--link-green); font-weight: 600; }
+
+/* 3. Navigation bar */
+.navbar { box-shadow: 0 2px 12px #abbed155; }
+.brand { font-size: 24px; font-weight: 700; color: var(--dark-green) !important; }
+.brand i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; background: var(--red); }
+.navbar .nav-link { margin: 0 6px; border-bottom: 3px solid transparent; color: var(--ink); font-weight: 500; }
+.navbar .nav-link:hover, .navbar .nav-link.active { border-bottom-color: var(--green); color: var(--link-green); }
+#nav-toggle:checked ~ .navbar-collapse { display: block; }
+
+/* 4. Buttons and forms */
+.btn-main { padding: 11px 28px; border: 0; border-radius: 30px; background: var(--green); color: #fff; font-weight: 600; transition: 0.2s; }
+.btn-main:hover, .btn-main:focus-visible { background: var(--link-green); color: #fff; transform: translateY(-3px); }
+.form-control, .form-select { padding: 11px 14px; border-radius: 10px; }
+.form-control:focus, .form-select:focus { border-color: var(--green); box-shadow: 0 0 0 4px #4caf4f40; }
+form.box { max-width: 560px; }
+form.box > * { padding: 0; }
+.done { display: none; }          /* success message is hidden ... */
+.done:target { display: block; }  /* ... until the form is submitted */
+
+/* 5. Top slider (radio buttons choose the slide) */
+header.hero { position: relative; }
+.slides { display: grid; }
+.slide { grid-area: 1 / 1; position: relative; height: min(82vh, 680px); min-height: 460px; visibility: hidden; opacity: 0; transition: 0.5s; }
+#s1:checked ~ .slides > :nth-child(1),
+#s2:checked ~ .slides > :nth-child(2),
+#s3:checked ~ .slides > :nth-child(3) { visibility: visible; opacity: 1; }
+.banner { height: 460px; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; display: flex; align-items: center; background: linear-gradient(90deg, #06210aee, #06210a99 55%, #06210a33); }
+.hero h1, .hero h2, .hero p, .hero .tag { color: #fff; }
+.hero h2 { font-size: clamp(34px, 5.5vw, 64px); }
+.hero p { max-width: 520px; font-size: 18px; }
+.dots { position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+.dots label { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff6; color: #fff; cursor: pointer; }
+#s1:checked ~ .dots label:nth-child(1),
+#s2:checked ~ .dots label:nth-child(2),
+#s3:checked ~ .dots label:nth-child(3) { background: #fff; color: var(--dark-green); }
+
+/* 6. Cards, pictures and number strip */
+.box { height: 100%; padding: 32px; border-top: 4px solid var(--green); border-radius: 16px; background: #fff; box-shadow: 0 6px 18px #abbed155; transition: 0.25s; }
+.box:hover { transform: translateY(-4px); box-shadow: 0 18px 32px #abbed199; }
+.pic { width: 100%; border-radius: 20px; object-fit: cover; aspect-ratio: 3 / 2; box-shadow: 0 16px 32px #26323833; }
+.tall { aspect-ratio: 4 / 5; object-position: center 75%; }
+.band { background: var(--dark-green); color: #e8f5e9; }
+.band strong { display: block; color: #fff; font-size: 40px; }
+.number { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 50%; background: var(--dark-green); color: #fff; font-weight: 700; }
+
+/* 7. Photo gallery and pop-up */
+.shot { display: block; overflow: hidden; border-radius: 14px; }
+.shot img { width: 100%; height: 240px; object-fit: cover; transition: 0.4s; }
+.shot:hover img { transform: scale(1.08); }
+img[alt^="Victory"] { object-position: 50% 85%; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 1050; align-items: center; justify-content: center; padding: 16px; }
+.lightbox:target { display: flex; }
+.backdrop { position: absolute; inset: 0; background: #000d; }
+.lightbox figure { position: relative; max-width: 1100px; margin: 0; color: #fff; }
+.lightbox figcaption { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 8px; }
+.lightbox img { max-width: 100%; max-height: 80vh; }
+
+/* 8. Member filter, notices, "read more" */
+#f-Computer:checked ~ ul li:not([data-c="Computer"]) { display: none; }
+#f-Computer:checked ~ ul li.none[data-c="Computer"] { display: block; }
+#f-Cultural:checked ~ ul li:not([data-c="Cultural"]) { display: none; }
+#f-Cultural:checked ~ ul li.none[data-c="Cultural"] { display: block; }
+#f-Photography:checked ~ ul li:not([data-c="Photography"]) { display: none; }
+#f-Photography:checked ~ ul li.none[data-c="Photography"] { display: block; }
+#f-Debate:checked ~ ul li:not([data-c="Debate"]) { display: none; }
+#f-Debate:checked ~ ul li.none[data-c="Debate"] { display: block; }
+#f-Sports:checked ~ ul li:not([data-c="Sports"]) { display: none; }
+#f-Sports:checked ~ ul li.none[data-c="Sports"] { display: block; }
+#f-Robotics:checked ~ ul li:not([data-c="Robotics"]) { display: none; }
+#f-Robotics:checked ~ ul li.none[data-c="Robotics"] { display: block; }
+.filter li.none { display: none; }
+.del { appearance: none; flex: none; cursor: pointer; }
+li:has(.del:checked) { display: none !important; }
+summary { color: var(--link-green); font-weight: 600; cursor: pointer; }
+details.faq { margin-bottom: 12px; padding: 16px 20px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px #abbed140; }
+
+/* 9. Footer and back-to-top button */
+footer { padding: 48px 0; background: var(--ink); color: #dfe5e8; }
+footer a { margin: 0 10px; color: #fff; text-decoration: none; }
+footer a:hover { color: #81c784; }
+.to-top { position: fixed; right: 20px; bottom: 20px; z-index: 1000; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; font-size: 20px; text-decoration: none; }
+
+/* 10. Small screens */
+@media (max-width: 575px) {
+  section { padding: 48px 0; }
+  .box { padding: 24px; }
+  .shot img { height: 200px; }
+  .tall { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
